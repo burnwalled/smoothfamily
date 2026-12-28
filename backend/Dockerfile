@@ -2,7 +2,9 @@
 # Alpine/musl rather than Debian: newer glibc uses the clone3 syscall, which
 # Docker < 20.10.10 (e.g. Synology DSM 6's package) blocks, so threads fail
 # to start. musl doesn't use clone3, and the image is ~100 MB smaller.
-FROM python:3.12-alpine
+# The Alpine version is pinned: plain 3.12-alpine moves to each new Alpine, and 3.25 no longer
+# has postgresql16-client (below).
+FROM python:3.12-alpine3.24
 
 WORKDIR /srv/app
 
